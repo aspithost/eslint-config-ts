@@ -29,4 +29,36 @@ describe('createConfigJs', () => {
       }),
     ]);
   });
+
+  it('should merge additional globals, plugins, and rules with the defaults', () => {
+    const globals = { window: 'readonly' } as const;
+    const plugins = { custom: {} };
+    const rules = { 'custom/rule': 'error' } as const;
+
+    createConfigJs({
+      globals,
+      plugins,
+      rules,
+    });
+
+    expect(vi.mocked(defineConfig)).toHaveBeenCalledExactlyOnceWith([
+      expect.objectContaining({
+        languageOptions: {
+          globals: {
+            ...DEFAULT_GLOBALS,
+            ...globals,
+          },
+        },
+        plugins: {
+          ...DEFAULT_PLUGINS_JS,
+          ...plugins,
+        },
+        rules: {
+          ...DEFAULT_RULES_SHARED,
+          ...DEFAULT_RULES_JS,
+          ...rules,
+        },
+      }),
+    ]);
+  });
 });

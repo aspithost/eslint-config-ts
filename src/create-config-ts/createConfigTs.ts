@@ -32,9 +32,10 @@ export interface CreateConfigTsOptions {
   files?: string[];
 
   /**
-   * Globals available in TypeScript files.
+   * Additional globals for TypeScript files, merged with the preset's Node.js globals.
    *
-   * @defaultValue Node.js globals
+   * @remarks
+   * Merges entries with {@link DEFAULT_GLOBALS}; same-named entries override preset values.
    */
   globals?: Linter.Globals;
 
@@ -46,17 +47,19 @@ export interface CreateConfigTsOptions {
   ignores?: string[];
 
   /**
-   * Additional plugins for TS files. Entries with existing names override
-   * the preset's plugins.
+   * Additional plugins for TypeScript files, merged with the preset's plugins.
    *
-   * @defaultValue The `import-x`, `@stylistic`, and `tsdoc` plugins
+   * @remarks
+   * Merges entries with {@link DEFAULT_PLUGINS_TS}; same-named entries override preset values.
    */
   plugins?: Record<string, Plugin>;
 
   /**
-   * Rules that override same-named shared or TypeScript rules.
+   * Additional rules for TypeScript files, merged with the preset's rules.
    *
-   * @defaultValue Check TSDoc syntax, prefer type-only imports, and flag unused names
+   * @remarks
+   * Merges entries with {@link DEFAULT_RULES_SHARED} and {@link DEFAULT_RULES_TS};
+   * same-named entries override preset values.
    */
   rules?: Linter.RulesRecord;
 
@@ -73,7 +76,7 @@ export interface CreateConfigTsOptions {
 export function createConfigTs({
   allowDefaultProject = [],
   files = DEFAULT_FILES_TS,
-  globals = DEFAULT_GLOBALS,
+  globals,
   ignores = [],
   plugins,
   rules,
@@ -89,10 +92,6 @@ export function createConfigTs({
       ],
       files,
       ignores,
-      plugins: {
-        ...DEFAULT_PLUGINS_TS,
-        ...plugins,
-      },
       languageOptions: {
         globals: {
           ...DEFAULT_GLOBALS,
@@ -104,6 +103,10 @@ export function createConfigTs({
           },
           tsconfigRootDir,
         },
+      },
+      plugins: {
+        ...DEFAULT_PLUGINS_TS,
+        ...plugins,
       },
       rules: {
         ...DEFAULT_RULES_SHARED,

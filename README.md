@@ -49,15 +49,21 @@ import globals from 'globals';
 import { createConfig } from '@abelspithost/eslint-config-ts';
 
 export default createConfig({
-  globals: { ...globals.browser, ...globals.node },
   globalIgnores: ['dist/**', 'node_modules/**'],
-  ignores: ['**/*.generated.ts'],
   js: {
     files: ['scripts/**/*.js'],
+    globals: globals.browser,
+    ignores: ['**/*.generated.js'],
+    plugins: { /* additional JS plugins */ },
+    rules: { /* additional JS rules */ },
   },
   ts: {
     allowDefaultProject: ['*.config.ts'],
     files: ['src/**/*.ts', 'lib/**/*.ts'],
+    globals: globals.browser,
+    ignores: ['**/*.generated.ts'],
+    plugins: { /* additional TS plugins */ },
+    rules: { /* additional TS rules */ },
     tsconfigRootDir: import.meta.dirname,
   },
 });
@@ -66,33 +72,39 @@ export default createConfig({
 | Option                | Description                                                          |
 | --------------------- | -------------------------------------------------------------------- |
 | `globalIgnores`       | Globs that make ESLint and later configs ignore matching files.      |
-| `globals`             | Additional globals for TS and JS files; `createConfig` adds them to Node.js globals. |
-| `ignores`             | Globs that this preset skips while other configs can still lint matching files. |
 | `js.files`            | Globs for JS files; ESLint applies no type-aware rules to them.      |
+| `js.globals`          | Additional JS globals merged with Node.js globals.                   |
+| `js.ignores`          | Globs skipped by the JS preset while other configs can still lint them. |
 | `js.plugins`          | Additional JS plugins; same-named plugins override preset plugins.  |
 | `js.rules`            | Rules for JS files; same-named rules override defaults.              |
 | `ts.allowDefaultProject` | Extra TS file globs outside `tsconfig.json` to include in project service. |
 | `ts.files`            | Globs for TS files; strict rules use TypeScript type information.     |
+| `ts.globals`          | Additional TS globals merged with Node.js globals.                   |
+| `ts.ignores`          | Globs skipped by the TS preset while other configs can still lint them. |
 | `ts.plugins`          | Additional TS plugins; same-named plugins override preset plugins.   |
 | `ts.rules`            | Rules for TS files; same-named rules override defaults.              |
 | `ts.tsconfigRootDir`  | Root for resolving `tsconfig.json`; usually `import.meta.dirname`.   |
 
 Keep `ts.files` and `js.files` separate; type-aware rules fail on JS files.
 
-`createConfig` combines each rule map with its defaults; user-provided entries override same-named defaults. It also combines plugin maps with preset plugins; user-provided plugins override same-named defaults.
+Each preset hardcodes its own default globals, plugins, and rules. `createConfigJs` and
+`createConfigTs` merge user-provided entries into those defaults, so users only need to add
+their own entries. A user-provided entry overrides a same-named default.
 
 ### Defaults
 
 | Option                   | Default                                           |
 | ------------------------ | ------------------------------------------------- |
 | `globalIgnores`          | `['**/build/**', '**/coverage/**', '**/dist/**']` |
-| `globals`                | `globals.node`                                    |
-| `ignores`                | `[]`                                              |
 | `js.files`               | `['**/*.{js,mjs,cjs,jsx}']`                       |
+| `js.globals`             | `globals.node`                                    |
+| `js.ignores`             | `[]`                                              |
 | `js.plugins`             | `import-x` and `@stylistic`                       |
 | `js.rules`               | `no-unused-vars` ignores names that start with `_` |
 | `ts.allowDefaultProject` | `[]`                                              |
 | `ts.files`               | `['**/*.{ts,mts,cts,tsx}']`                       |
+| `ts.globals`             | `globals.node`                                    |
+| `ts.ignores`             | `[]`                                              |
 | `ts.plugins`             | `import-x`, `@stylistic`, and `tsdoc`             |
 | `ts.rules`               | TSDoc syntax, type-only imports, and unused-name checks |
 | `ts.tsconfigRootDir`     | None                                              |
