@@ -52,6 +52,11 @@
     "jiti": ">=2.0.0",
     "typescript": ">=5.0.0"
   },
+  "peerDependenciesMeta": {
+    "jiti": {
+      "optional": true
+    }
+  },
   "dependencies": {
     "@eslint/js": "^10.0.1",
     "@stylistic/eslint-plugin": "^5.10.0",
