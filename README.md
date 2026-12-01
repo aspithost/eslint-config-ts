@@ -6,9 +6,8 @@
 [![Security Rating](https://sonarcloud.io/api/project_badges/measure?project=aspithost_eslint-config-ts&metric=security_rating)](https://sonarcloud.io/summary/new_code?id=aspithost_eslint-config-ts)
 [![Coverage](https://sonarcloud.io/api/project_badges/measure?project=aspithost_eslint-config-ts&metric=coverage)](https://sonarcloud.io/summary/new_code?id=aspithost_eslint-config-ts)
 
-
-A shared ESLint flat config for TypeScript projects, with JavaScript support.
-
+Author's note: This library exposes an ESLint flat config for TypeScript projects, with JavaScript support. It adds (very) opinionated (stylistic) configuration that I like to use across my own projects, but it may not suit everyone. I maintain this library according to the [semantic versioning convention](https://semver.org/).
+ 
 Includes:
 
 - ESLint recommended rules (TS and JS)
