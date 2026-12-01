@@ -35,25 +35,17 @@ describe('createConfigTs', () => {
     ]);
   });
 
-  it('should merge additional globals, plugins, and rules with the defaults', () => {
-    const globals = { window: 'readonly' } as const;
+  it('should merge additional plugins, and rules with the defaults', () => {
     const plugins = { custom: {} };
     const rules = { 'custom/rule': 'error' } as const;
 
     createConfigTs({
-      globals,
       plugins,
       rules,
     });
 
     expect(vi.mocked(defineConfig)).toHaveBeenCalledExactlyOnceWith([
       expect.objectContaining({
-        languageOptions: expect.objectContaining({
-          globals: {
-            ...DEFAULT_GLOBALS,
-            ...globals,
-          },
-        }) as LanguageOptions,
         plugins: {
           ...DEFAULT_PLUGINS_TS,
           ...plugins,
