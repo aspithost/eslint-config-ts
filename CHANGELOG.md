@@ -1,5 +1,11 @@
 I created this changelog with [@abelspithost/conventional-commits-changelog](https://github.com/aspithost/conventional-commits-changelog)
 
+## 3.2.4 (2026-12-01)
+
+### :bug: Bug Fixes
+
+* security patch of dependencies ([838e176](https://github.com/aspithost/eslint-config-ts/commit/838e1765bf47c32e29d47d34fe81cbecf933c856))
+
 ## 3.2.3 (2026-11-22)
 
 ### :construction_worker: Continuous Integration
