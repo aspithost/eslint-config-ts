@@ -1,6 +1,6 @@
 {
   "name": "@abelspithost/eslint-config-ts",
-  "version": "3.2.4",
+  "version": "3.2.5",
   "description": "ESLint configuration preset",
   "keywords": [
     "eslint",
@@ -51,6 +51,11 @@
     "eslint": ">=10.0.0",
     "jiti": ">=2.0.0",
     "typescript": ">=5.0.0"
+  },
+  "peerDependenciesMeta": {
+    "jiti": {
+      "optional": true
+    }
   },
   "dependencies": {
     "@eslint/js": "^10.0.1",

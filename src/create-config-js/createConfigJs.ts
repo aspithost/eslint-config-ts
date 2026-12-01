@@ -25,9 +25,9 @@ export interface CreateConfigJsOptions {
   files?: string[];
 
   /**
-   * Node.js globals available in JavaScript and TypeScript files.
+   * Globals for JavaScript files. Defaults to Node.js globals.
    *
-   * @defaultValue Node.js globals
+   * @defaultValue {@link DEFAULT_GLOBALS}
    */
   globals?: Linter.Globals;
 
@@ -39,17 +39,19 @@ export interface CreateConfigJsOptions {
   ignores?: string[];
 
   /**
-   * Additional plugin map for JS files. Entries with existing names override
-   * the preset's plugins.
+   * Additional plugins for JavaScript files, merged with the preset's plugins.
    *
-   * @defaultValue The `import-x` and `@stylistic` plugins
+   * @remarks
+   * Merges entries with {@link DEFAULT_PLUGINS_JS}; same-named entries override preset values.
    */
   plugins?: Record<string, Plugin>;
 
   /**
-   * Rules that override same-named shared rules for JS files.
+   * Additional rules for JavaScript files, merged with the preset's rules.
    *
-   * @defaultValue Flag unused variables and arguments unless their names start with `_`
+   * @remarks
+   * Merges entries with {@link DEFAULT_RULES_SHARED} and {@link DEFAULT_RULES_JS};
+   * same-named entries override preset values.
    */
   rules?: Linter.RulesRecord;
 }
@@ -62,7 +64,7 @@ export interface CreateConfigJsOptions {
  */
 export function createConfigJs({
   files = DEFAULT_FILES_JS,
-  globals,
+  globals = DEFAULT_GLOBALS,
   ignores = [],
   plugins,
   rules,
@@ -77,10 +79,7 @@ export function createConfigJs({
       files,
       ignores,
       languageOptions: {
-        globals: {
-          ...DEFAULT_GLOBALS,
-          ...globals,
-        },
+        globals,
       },
       plugins: {
         ...DEFAULT_PLUGINS_JS,

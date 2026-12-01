@@ -1,10 +1,8 @@
-import type { Linter } from 'eslint';
 import {
   type Config, globalIgnores as _globalIgnores, defineConfig,
 } from 'eslint/config';
 
 import {
-  DEFAULT_GLOBALS,
   DEFAULT_GLOBAL_IGNORES,
 } from '../constants/defaultConfig.js';
 import { type CreateConfigJsOptions, createConfigJs } from '../create-config-js/createConfigJs.js';
@@ -18,20 +16,6 @@ export interface CreateConfigOptions {
    * @defaultValue `build`, `coverage`, and `dist` directories at any depth
    */
   globalIgnores?: string[];
-
-  /**
-   * Globals available in JavaScript and TypeScript files.
-   *
-   * @defaultValue Node.js globals
-   */
-  globals?: Linter.Globals;
-
-  /**
-   * Globs that the preset skips while other configs can still lint them; none by default.
-   *
-   * @defaultValue `[]`
-   */
-  ignores?: string[];
 
   /**
    * Options for the JavaScript preset, passed to {@link createConfigJs}.
@@ -56,16 +40,18 @@ export interface CreateConfigOptions {
  */
 export function createConfig({
   globalIgnores = DEFAULT_GLOBAL_IGNORES,
-  globals = DEFAULT_GLOBALS,
-  ignores = [],
   js: {
     files: filesJs,
+    globals: globalsJs,
+    ignores: ignoresJs = [],
     plugins: pluginsJs,
     rules: rulesJs,
   } = {},
   ts: {
     allowDefaultProject,
     files: filesTs,
+    globals: globalsTs,
+    ignores: ignoresTs = [],
     plugins: pluginsTs,
     rules: rulesTs,
     tsconfigRootDir,
@@ -76,16 +62,16 @@ export function createConfig({
     ...createConfigTs({
       allowDefaultProject,
       files: filesTs,
-      globals,
-      ignores,
+      globals: globalsTs,
+      ignores: ignoresTs,
       plugins: pluginsTs,
       rules: rulesTs,
       tsconfigRootDir,
     }),
     ...createConfigJs({
       files: filesJs,
-      globals,
-      ignores,
+      globals: globalsJs,
+      ignores: ignoresJs,
       plugins: pluginsJs,
       rules: rulesJs,
     }),

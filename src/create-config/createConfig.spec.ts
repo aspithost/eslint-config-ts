@@ -22,12 +22,18 @@ vi.mock('eslint/config', () => ({
 
 const JS_CONFIG: CreateConfigJsOptions = {
   files: ['**/*.js'],
-  plugins: {},
-  rules: {},
+  globals: { window: 'readonly' },
+  ignores: ['**/*.generated.js'],
+  plugins: { custom: {} },
+  rules: { 'custom/rule': 'error' },
 };
 const TS_CONFIG: CreateConfigTsOptions = {
   allowDefaultProject: ['*.some-file-name.ts'],
   files: ['**/*.ts'],
+  globals: { window: 'readonly' },
+  ignores: ['**/*.generated.ts'],
+  plugins: { custom: {} },
+  rules: { 'custom/rule': 'error' },
   tsconfigRootDir: 'some-dir',
 };
 

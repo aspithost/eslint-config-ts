@@ -34,4 +34,28 @@ describe('createConfigTs', () => {
       }),
     ]);
   });
+
+  it('should merge additional plugins, and rules with the defaults', () => {
+    const plugins = { custom: {} };
+    const rules = { 'custom/rule': 'error' } as const;
+
+    createConfigTs({
+      plugins,
+      rules,
+    });
+
+    expect(vi.mocked(defineConfig)).toHaveBeenCalledExactlyOnceWith([
+      expect.objectContaining({
+        plugins: {
+          ...DEFAULT_PLUGINS_TS,
+          ...plugins,
+        },
+        rules: {
+          ...DEFAULT_RULES_SHARED,
+          ...DEFAULT_RULES_TS,
+          ...rules,
+        },
+      }),
+    ]);
+  });
 });
