@@ -1,5 +1,12 @@
 I created this changelog with [@abelspithost/conventional-commits-changelog](https://github.com/aspithost/conventional-commits-changelog)
 
+## 3.2.5 (2026-12-01)
+
+### :bug: Bug Fixes
+
+* declare jiti as optional dependency ([fc47060](https://github.com/aspithost/eslint-config-ts/commit/fc470600d70fd4c7bc958a07e59bfe24201226fc))
+* remove unused globals and ignores param. use js. and ts. attrs instead ([785b1ef](https://github.com/aspithost/eslint-config-ts/commit/785b1ef617eea4d1b1a4039adb7bbe2f10a41bb0))
+
 ## 3.2.4 (2026-12-01)
 
 ### :bug: Bug Fixes
