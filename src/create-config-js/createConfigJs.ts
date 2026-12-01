@@ -25,10 +25,9 @@ export interface CreateConfigJsOptions {
   files?: string[];
 
   /**
-   * Additional globals for JavaScript files, merged with the preset's Node.js globals.
+   * Globals for JavaScript files. Defaults to Node.js globals.
    *
-   * @remarks
-   * Merges entries with {@link DEFAULT_GLOBALS}; same-named entries override preset values.
+   * @defaultValue {@link DEFAULT_GLOBALS}
    */
   globals?: Linter.Globals;
 
@@ -65,7 +64,7 @@ export interface CreateConfigJsOptions {
  */
 export function createConfigJs({
   files = DEFAULT_FILES_JS,
-  globals,
+  globals = DEFAULT_GLOBALS,
   ignores = [],
   plugins,
   rules,
@@ -80,10 +79,7 @@ export function createConfigJs({
       files,
       ignores,
       languageOptions: {
-        globals: {
-          ...DEFAULT_GLOBALS,
-          ...globals,
-        },
+        globals,
       },
       plugins: {
         ...DEFAULT_PLUGINS_JS,

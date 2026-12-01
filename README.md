@@ -70,15 +70,15 @@ export default createConfig({
 
 | Option                | Description                                                          |
 | --------------------- | -------------------------------------------------------------------- |
-| `globalIgnores`       | Globs that make ESLint and later configs ignore matching files.      |
+| `globalIgnores`       | Globs that make ESLint and later configs ignore matching 0files.     |
 | `js.files`            | Globs for JS files; ESLint applies no type-aware rules to them.      |
-| `js.globals`          | Additional JS globals merged with Node.js globals.                   |
+| `js.globals`          | JS globals.                                                          |
 | `js.ignores`          | Globs skipped by the JS preset while other configs can still lint them. |
-| `js.plugins`          | Additional JS plugins; same-named plugins override preset plugins.  |
+| `js.plugins`          | Additional JS plugins; same-named plugins override preset plugins.   |
 | `js.rules`            | Rules for JS files; same-named rules override defaults.              |
 | `ts.allowDefaultProject` | Extra TS file globs outside `tsconfig.json` to include in project service. |
-| `ts.files`            | Globs for TS files; strict rules use TypeScript type information.     |
-| `ts.globals`          | Additional TS globals merged with Node.js globals.                   |
+| `ts.files`            | Globs for TS files; strict rules use TypeScript type information.    |
+| `ts.globals`          | TS globals.                                                          |
 | `ts.ignores`          | Globs skipped by the TS preset while other configs can still lint them. |
 | `ts.plugins`          | Additional TS plugins; same-named plugins override preset plugins.   |
 | `ts.rules`            | Rules for TS files; same-named rules override defaults.              |

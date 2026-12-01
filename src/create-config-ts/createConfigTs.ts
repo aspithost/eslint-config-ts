@@ -32,10 +32,9 @@ export interface CreateConfigTsOptions {
   files?: string[];
 
   /**
-   * Additional globals for TypeScript files, merged with the preset's Node.js globals.
+   * Globals for TypeScript files. Defaults to Node.js globals.
    *
-   * @remarks
-   * Merges entries with {@link DEFAULT_GLOBALS}; same-named entries override preset values.
+   * @defaultValue {@link DEFAULT_GLOBALS}
    */
   globals?: Linter.Globals;
 
@@ -76,7 +75,7 @@ export interface CreateConfigTsOptions {
 export function createConfigTs({
   allowDefaultProject = [],
   files = DEFAULT_FILES_TS,
-  globals,
+  globals = DEFAULT_GLOBALS,
   ignores = [],
   plugins,
   rules,
@@ -93,10 +92,7 @@ export function createConfigTs({
       files,
       ignores,
       languageOptions: {
-        globals: {
-          ...DEFAULT_GLOBALS,
-          ...globals,
-        },
+        globals,
         parserOptions: {
           projectService: {
             allowDefaultProject,
