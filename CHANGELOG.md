@@ -1,5 +1,15 @@
 I created this changelog with [@abelspithost/conventional-commits-changelog](https://github.com/aspithost/conventional-commits-changelog)
 
+## 3.2.6 (2026-12-08)
+
+### :bug: Bug Fixes
+
+* add overrides of minimatch version, solves security issue ([ded46ac](https://github.com/aspithost/eslint-config-ts/commit/ded46ac17eac13b815ce6a55d38515493e40b5f3))
+
+### :books: Documentation
+
+* export src files for improved dx ([39d5e0d](https://github.com/aspithost/eslint-config-ts/commit/39d5e0de513946357361586d3ce9afd322d1eff8))
+
 ## 3.2.5 (2026-12-01)
 
 ### :bug: Bug Fixes
