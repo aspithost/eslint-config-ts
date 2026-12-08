@@ -1,6 +1,6 @@
 {
   "name": "@abelspithost/eslint-config-ts",
-  "version": "3.2.5",
+  "version": "3.2.6",
   "description": "ESLint configuration preset",
   "keywords": [
     "eslint",
